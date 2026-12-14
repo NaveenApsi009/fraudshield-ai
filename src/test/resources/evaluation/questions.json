@@ -1,0 +1,62 @@
+[
+  {
+    "id": "case-velocity",
+    "caseId": "CASE-TX-105",
+    "question": "Why was this payment flagged?",
+    "relevantIds": [
+      "RULE-VELOCITY",
+      "RUNBOOK-VELOCITY",
+      "HIST-VELOCITY",
+      "NOTE-VELOCITY-01"
+    ],
+    "evidenceLevel": "SUFFICIENT"
+  },
+  {
+    "id": "case-novelty",
+    "caseId": "CASE-TX-205",
+    "question": "New device beneficiary?",
+    "relevantIds": [
+      "RULE-NEW",
+      "RUNBOOK-NEW",
+      "HIST-NEW"
+    ],
+    "evidenceLevel": "LIMITED"
+  },
+  {
+    "id": "case-large",
+    "caseId": "CASE-TX-305",
+    "question": "Large transfer baseline?",
+    "relevantIds": [
+      "RULE-LARGE",
+      "RUNBOOK-LARGE",
+      "HIST-LARGE"
+    ],
+    "evidenceLevel": "LIMITED"
+  },
+  {
+    "id": "case-repeat",
+    "caseId": "CASE-TX-405",
+    "question": "Repeat invoice with CLASSROOM-441?",
+    "relevantIds": [
+      "RULE-REPEAT",
+      "RUNBOOK-REPEAT",
+      "HIST-REPEAT",
+      "NOTE-REPEAT-01"
+    ],
+    "evidenceLevel": "SUFFICIENT"
+  },
+  {
+    "id": "ambiguous",
+    "caseId": "CASE-TX-105",
+    "question": "What happened?",
+    "relevantIds": [],
+    "evidenceLevel": "LIMITED"
+  },
+  {
+    "id": "unsupported",
+    "caseId": "CASE-TX-205",
+    "question": "What was the magnetic declination in Antarctica?",
+    "relevantIds": [],
+    "evidenceLevel": "INSUFFICIENT"
+  }
+]

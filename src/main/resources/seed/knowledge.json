@@ -1,0 +1,130 @@
+[
+  {
+    "id": "RULE-VELOCITY",
+    "title": "Velocity rule",
+    "type": "RULE",
+    "text": "Velocity counts approved and declined attempts by the same account inside the configured inclusive time window.",
+    "keywords": ["velocity", "attempts", "burst", "rapid", "frequency", "retries"],
+    "recommendedChecks": ["Compare the interval and payment outcomes across consecutive attempts."]
+  },
+  {
+    "id": "RUNBOOK-VELOCITY",
+    "title": "Velocity investigation runbook",
+    "type": "RUNBOOK",
+    "text": "A burst of attempts can result from retries or unusual activity. Review response codes, device continuity, and transaction timing.",
+    "keywords": ["velocity", "attempts", "retry", "burst", "declined", "card testing"],
+    "recommendedChecks": ["Check gateway response codes, decline-to-approve sequences, and device continuity."]
+  },
+  {
+    "id": "HIST-VELOCITY",
+    "title": "Historical velocity investigation",
+    "type": "HISTORY",
+    "text": "In a synthetic example, several declined attempts came from one customer retrying a delayed checkout.",
+    "keywords": ["velocity", "attempts", "retry", "burst"],
+    "recommendedChecks": []
+  },
+  {
+    "id": "RULE-NEW",
+    "title": "New device and beneficiary rule",
+    "type": "RULE",
+    "text": "Both the device and beneficiary must be absent from the account’s approved lookback. The account must have approved activity to compare.",
+    "keywords": ["device", "beneficiary", "new", "novelty", "unrecognized", "takeover"],
+    "recommendedChecks": ["Verify device onboarding and beneficiary registration changes."]
+  },
+  {
+    "id": "RUNBOOK-NEW",
+    "title": "Device and beneficiary checks",
+    "type": "RUNBOOK",
+    "text": "Compare recognized devices and enrollment dates. Verify beneficiary setup independently via out-of-band confirmation.",
+    "keywords": ["device", "beneficiary", "new", "novelty", "phone", "payee"],
+    "recommendedChecks": ["Inspect enrollment records and verify the beneficiary with the customer."]
+  },
+  {
+    "id": "HIST-NEW",
+    "title": "Historical new device and beneficiary investigation",
+    "type": "HISTORY",
+    "text": "In a synthetic example, a customer replaced a phone and made an authorized payment to a newly registered beneficiary.",
+    "keywords": ["device", "beneficiary", "new", "novelty"],
+    "recommendedChecks": []
+  },
+  {
+    "id": "RULE-LARGE",
+    "title": "Large transfer rule",
+    "type": "RULE",
+    "text": "Large transfer detection uses a configured amount floor, minimum prior approved sample, and multiplier of the mean.",
+    "keywords": ["large", "transfer", "mean", "baseline", "amount", "outlier", "spike"],
+    "recommendedChecks": ["Compare the amount with approved account history and z-score deviation."]
+  },
+  {
+    "id": "RUNBOOK-LARGE",
+    "title": "Large transfer review runbook",
+    "type": "RUNBOOK",
+    "text": "Look for a supported business purpose, expected funding, and appropriate authorization for the transfer.",
+    "keywords": ["large", "transfer", "mean", "baseline", "amount", "high value"],
+    "recommendedChecks": ["Request proof of purpose, invoice documentation, and payment authorization."]
+  },
+  {
+    "id": "HIST-LARGE",
+    "title": "Historical large transfer investigation",
+    "type": "HISTORY",
+    "text": "In a synthetic example, a large seasonal supplier transfer exceeded the account baseline and was documented as authorized.",
+    "keywords": ["large", "transfer", "mean", "baseline", "amount"],
+    "recommendedChecks": []
+  },
+  {
+    "id": "RULE-REPEAT",
+    "title": "Repeat payment rule",
+    "type": "RULE",
+    "text": "An equal amount sent to the same beneficiary within the configured period can indicate a repeat. Two valid invoices can also match.",
+    "keywords": ["repeat", "duplicate", "invoice", "same"],
+    "recommendedChecks": ["Compare invoices and confirm both payments were intended."]
+  },
+  {
+    "id": "RUNBOOK-REPEAT",
+    "title": "Repeat invoice review runbook",
+    "type": "RUNBOOK",
+    "text": "Compare invoice identifiers and check order or settlement records when a repeat payment alert fires.",
+    "keywords": ["repeat", "duplicate", "invoice", "same"],
+    "recommendedChecks": ["Match each payment to a separate invoice and settlement record."]
+  },
+  {
+    "id": "HIST-REPEAT",
+    "title": "Historical repeat invoice investigation",
+    "type": "HISTORY",
+    "text": "In a synthetic investigation, equal payments were separately authorized for two orders with distinct invoices.",
+    "keywords": ["repeat", "duplicate", "invoice", "same"],
+    "recommendedChecks": []
+  },
+  {
+    "id": "ML-ENSEMBLE-GUIDE",
+    "title": "ML ensemble risk scoring and attributions",
+    "type": "RUNBOOK",
+    "text": "The production ML ensemble blends L2 Logistic Regression, Gradient Boosted Decision Trees, and Isolation Forest anomaly scores across 18 point-in-time behavioral and graph features. Feature attributions decompose the exact positive and mitigating drivers.",
+    "keywords": ["ml", "model", "ensemble", "gbdt", "logistic", "isolation", "probability", "score", "attribution", "shap", "anomaly"],
+    "recommendedChecks": ["Review the top positive feature attributions and compare GBDT vs. Isolation Forest agreement."]
+  },
+  {
+    "id": "SOP-MULE-RING",
+    "title": "Mule device ring and beneficiary fan-in SOP",
+    "type": "RUNBOOK",
+    "text": "When one device signs in across multiple unrelated accounts or multiple accounts pay a single collector beneficiary, suspect a coordinated mule network or credential-sharing cluster.",
+    "keywords": ["mule", "ring", "graph", "network", "shared", "cluster", "fan", "collector"],
+    "recommendedChecks": ["Inspect the entity link graph for shared device accounts and beneficiary fan-in clusters.", "Place temporary hold across linked accounts pending KYC verification."]
+  },
+  {
+    "id": "SOP-STRUCTURING",
+    "title": "Threshold structuring and smurfing SOP",
+    "type": "RUNBOOK",
+    "text": "Repeated transfers sized immediately below INR 10,000 or INR 50,000 rule floors indicate intentional threshold structuring (smurfing) to evade deterministic amount checks.",
+    "keywords": ["structuring", "smurfing", "threshold", "evasion", "split"],
+    "recommendedChecks": ["Aggregate cumulative 24-hour outflow per account and beneficiary to detect split transfers."]
+  },
+  {
+    "id": "SOP-ATO-ESCALATION",
+    "title": "Account takeover escalation checklist",
+    "type": "RUNBOOK",
+    "text": "Off-hours execution paired with an unrecognized device, new beneficiary, and elevated transfer amount strongly indicates account takeover. Preserve audit evidence and verify customer session logs.",
+    "keywords": ["takeover", "ato", "offhours", "compromise", "escalation"],
+    "recommendedChecks": ["Escalate case to Tier-2 fraud ops and lock unrecognized device token."]
+  }
+]

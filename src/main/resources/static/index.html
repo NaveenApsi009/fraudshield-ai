@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e221d">
+  <title>FraudShield AI — Payment Fraud Risk &amp; Copilot Console</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#queue" aria-label="FraudShield AI home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L4 5.5v6c0 5.2 3.4 9.9 8 11.5 4.6-1.6 8-6.3 8-11.5v-6L12 2z"/>
+            <path d="M9 12.2l2 2 4.2-4.4"/>
+          </svg>
+        </span>
+        <span>FraudShield AI<small>Risk &amp; Copilot Ops</small></span>
+      </a>
+
+      <nav class="nav-list" aria-label="Primary sections">
+        <a id="nav-queue" class="nav-item" href="#queue">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Alert Queue</span>
+          <span id="nav-open-count" class="nav-badge">0</span>
+        </a>
+        <a id="nav-analytics" class="nav-item" href="#analytics">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>Intelligence &amp; Ledger</span>
+        </a>
+        <a id="nav-ml-lab" class="nav-item" href="#ml-lab">
+          <span class="nav-icon" aria-hidden="true">⬡</span>
+          <span>ML Model Lab</span>
+        </a>
+        <a id="nav-simulator" class="nav-item" href="#simulator">
+          <span class="nav-icon" aria-hidden="true">⚡</span>
+          <span>Live Simulator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Analyst Identity</div>
+        <label class="sr-only" for="analyst-profile">Active analyst identity</label>
+        <select id="analyst-profile" class="sidebar-select">
+          <option value="Senior Fraud Analyst">Senior Fraud Analyst</option>
+          <option value="Lead Investigator">Lead Investigator</option>
+          <option value="ML Ops Reviewer">ML Ops Reviewer</option>
+          <option value="SOC Tier-2 Specialist">SOC Tier-2 Specialist</option>
+        </select>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="health-row">
+          <span id="health-dot" class="environment-dot"></span>
+          <span id="health-label">System checking…</span>
+        </div>
+        <small id="health-meta">ML Ensemble initializing</small>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span id="breadcrumb" class="breadcrumb">Workspace / Alert Queue</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="quick-search-wrap">
+            <label class="sr-only" for="global-search">Search cases or entities</label>
+            <input id="global-search" type="search" placeholder="Search case, account, device, payee…">
+          </div>
+          <button id="theme-toggle" class="button secondary icon-btn" type="button" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">◐</button>
+          <button id="quick-sim" class="button secondary" type="button">⚡ Simulate Attack</button>
+          <button id="new-payment" class="button primary" type="button">+ Score / Add Payment</button>
+        </div>
+      </header>
+
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+      <div id="view" class="content" aria-busy="true">
+        <div class="panel blank" role="status">Loading FraudShield AI workspace…</div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="payment-dialog" aria-labelledby="payment-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="payment-title">Score &amp; Submit Payment</h2>
+        <p>Evaluate a payment through deterministic rules, graph linkage, and the ML ensemble.</p>
+      </div>
+      <button type="button" id="close-payment" class="button secondary" aria-label="Close payment form">✕</button>
+    </div>
+    <form id="payment-form">
+      <div class="form-grid">
+        <label>Payment ID<input name="id" required maxlength="40" pattern="[A-Za-z0-9_\-]{1,40}" placeholder="DEMO-501"></label>
+        <label>Account ID<input name="accountId" required maxlength="40" pattern="[A-Za-z0-9_\-]{1,40}" placeholder="ACC-404"></label>
+        <label>Device ID<input name="deviceId" required maxlength="40" pattern="[A-Za-z0-9_\-]{1,40}" placeholder="DEV-404"></label>
+        <label>Beneficiary ID<input name="beneficiaryId" required maxlength="40" pattern="[A-Za-z0-9_\-]{1,40}" placeholder="SUPPLIER-404"></label>
+        <label>Amount (INR)<input name="amount" type="number" min="0.01" max="999999999999.99" step="0.01" required placeholder="5500.00"></label>
+        <label>Payment result<select name="paymentStatus"><option>APPROVED</option><option>DECLINED</option></select></label>
+        <label class="wide">Occurred at (UTC ISO-8601)<input name="occurredAt" required placeholder="2026-10-12T14:00:00Z"></label>
+      </div>
+      <p class="form-message" role="status"></p>
+      <div id="score-preview-box" class="score-preview hidden"></div>
+      <div class="dialog-actions">
+        <button type="button" id="fill-example" class="button secondary">Repeat-payment preset</button>
+        <button type="button" id="fill-ml-preset" class="button secondary">ML Structuring preset</button>
+        <button type="button" id="dry-run-score" class="button secondary">Dry-Run ML Score</button>
+        <button type="submit" class="button primary">Ingest &amp; Evaluate</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

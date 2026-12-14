@@ -1,0 +1,135 @@
+{
+  "payments": [
+    {
+      "id": "TX-301",
+      "accountId": "ACC-303",
+      "deviceId": "DEV-303",
+      "beneficiaryId": "BEN-303",
+      "amount": 2000,
+      "occurredAt": "2026-10-05T10:00:00Z",
+      "paymentStatus": "APPROVED"
+    },
+    {
+      "id": "TX-302",
+      "accountId": "ACC-303",
+      "deviceId": "DEV-303",
+      "beneficiaryId": "BEN-303",
+      "amount": 3000,
+      "occurredAt": "2026-10-07T10:00:00Z",
+      "paymentStatus": "APPROVED"
+    },
+    {
+      "id": "TX-201",
+      "accountId": "ACC-202",
+      "deviceId": "DEV-202",
+      "beneficiaryId": "SHOP-202",
+      "amount": 1000,
+      "occurredAt": "2026-10-09T08:00:00Z",
+      "paymentStatus": "APPROVED"
+    },
+    {
+      "id": "TX-303",
+      "accountId": "ACC-303",
+      "deviceId": "DEV-303",
+      "beneficiaryId": "BEN-303",
+      "amount": 4000,
+      "occurredAt": "2026-10-09T10:00:00Z",
+      "paymentStatus": "APPROVED"
+    },
+    {
+      "id": "TX-401",
+      "accountId": "ACC-404",
+      "deviceId": "DEV-404",
+      "beneficiaryId": "SUPPLIER-404",
+      "amount": 5500,
+      "occurredAt": "2026-10-11T18:00:00Z",
+      "paymentStatus": "APPROVED"
+    },
+    {
+      "id": "TX-101",
+      "accountId": "ACC-101",
+      "deviceId": "DEV-101",
+      "beneficiaryId": "SHOP-101",
+      "amount": 400,
+      "occurredAt": "2026-10-12T10:00:00Z",
+      "paymentStatus": "DECLINED"
+    },
+    {
+      "id": "TX-102",
+      "accountId": "ACC-101",
+      "deviceId": "DEV-101",
+      "beneficiaryId": "SHOP-101",
+      "amount": 450,
+      "occurredAt": "2026-10-12T10:02:00Z",
+      "paymentStatus": "DECLINED"
+    },
+    {
+      "id": "TX-103",
+      "accountId": "ACC-101",
+      "deviceId": "DEV-101",
+      "beneficiaryId": "SHOP-101",
+      "amount": 500,
+      "occurredAt": "2026-10-12T10:04:00Z",
+      "paymentStatus": "DECLINED"
+    },
+    {
+      "id": "TX-104",
+      "accountId": "ACC-101",
+      "deviceId": "DEV-101",
+      "beneficiaryId": "SHOP-101",
+      "amount": 550,
+      "occurredAt": "2026-10-12T10:06:00Z",
+      "paymentStatus": "DECLINED"
+    },
+    {
+      "id": "TX-105",
+      "accountId": "ACC-101",
+      "deviceId": "DEV-101",
+      "beneficiaryId": "SHOP-101",
+      "amount": 600,
+      "occurredAt": "2026-10-12T10:10:00Z",
+      "paymentStatus": "APPROVED"
+    },
+    {
+      "id": "TX-205",
+      "accountId": "ACC-202",
+      "deviceId": "DEV-NEW",
+      "beneficiaryId": "BEN-NEW",
+      "amount": 2400,
+      "occurredAt": "2026-10-12T11:15:00Z",
+      "paymentStatus": "APPROVED"
+    },
+    {
+      "id": "TX-305",
+      "accountId": "ACC-303",
+      "deviceId": "DEV-303",
+      "beneficiaryId": "BEN-303",
+      "amount": 18000,
+      "occurredAt": "2026-10-12T12:45:00Z",
+      "paymentStatus": "APPROVED"
+    },
+    {
+      "id": "TX-405",
+      "accountId": "ACC-404",
+      "deviceId": "DEV-404",
+      "beneficiaryId": "SUPPLIER-404",
+      "amount": 5500,
+      "occurredAt": "2026-10-12T13:30:00Z",
+      "paymentStatus": "APPROVED"
+    }
+  ],
+  "notes": {
+    "TX-105": {
+      "id": "NOTE-VELOCITY-01",
+      "author": "Demo analyst",
+      "text": "Monitor report shows four declined attempts followed by one approved attempt.",
+      "recordedAt": "2026-10-12T10:11:00Z"
+    },
+    "TX-405": {
+      "id": "NOTE-REPEAT-01",
+      "author": "Demo analyst",
+      "text": "The synthetic invoice register contains two separate invoice references CLASSROOM-441 and CLASSROOM-442. Both supplier invoices have the same amount.",
+      "recordedAt": "2026-10-12T13:35:00Z"
+    }
+  }
+}
